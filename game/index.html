@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JELAJAH ANTARIKSA — Game Eksplorasi Luar Angkasa</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="papan">
+
+  <!-- LAYAR JUDUL + CARA MAIN -->
+  <section id="layar-mulai" class="layar overlay aktif">
+    <h1 class="judul">JELAJAH ANTARIKSA</h1>
+    <p class="tagline">Terbangkan kapalmu, kunjungi 6 planet, dan kumpulkan sumber daya — sebelum waktu habis!</p>
+
+    <div class="panel cara-main">
+      <h2>Cara Main</h2>
+      <ol>
+        <li>Terbang dengan <b>WASD / tombol panah</b> — kapal meluncur dengan gaya dorong, jadi rem dengan arah berlawanan.</li>
+        <li>Dekati planet dan <b>pelankan kapal</b> sampai muncul tombol mendarat, lalu tekan <b>E</b> atau klik planetnya.</li>
+        <li>Setiap pendaratan memberi <b>sumber daya + poin</b> dan tercatat di Log Penemuan.</li>
+        <li>Misi: <b>150 detik</b>. Kunjungi semua 6 planet untuk bonus waktu dan lambung.</li>
+      </ol>
+      <h2>Twist-nya: Kombo Penjelajah &amp; Bahan Bakar</h2>
+      <p><b>Kombo Penjelajah</b> — mendarat di planet beruntun tanpa kena asteroid menaikkan pengali poin sampai <b>x3</b>; satu tabrakan memutus kombo.
+      <b>Bahan bakar</b> berkurang saat mendorong — ambil <b>sel kuning (+40)</b> yang mengambang, atau misi berakhir darurat.</p>
+      <h2>Kontrol</h2>
+      <p class="kontrol">WASD / Panah — terbang &nbsp;·&nbsp; <b>E</b> — mendarat &nbsp;·&nbsp; Klik planet — mendarat &nbsp;·&nbsp; Enter — mulai</p>
+    </div>
+
+    <button id="btn-mulai" class="tombol besar">MULAI MISI</button>
+    <p class="terbaik">Skor terbaikmu: <span id="terbaik-mulai">0</span></p>
+  </section>
+
+  <!-- LAYAR MAIN -->
+  <section id="layar-main" class="layar">
+    <header class="hud">
+      <div class="hud-item"><span class="label">SKOR</span><span id="skor" class="nilai">0</span></div>
+      <div class="hud-item"><span class="label">WAKTU</span><span id="waktu" class="nilai">02:30</span>
+        <div class="bar-luar"><div id="bar-waktu" class="bar-dalam biru"></div></div>
+      </div>
+      <div class="hud-item"><span class="label">BAHAN BAKAR</span><span id="bahan-bakar" class="nilai">100%</span>
+        <div class="bar-luar"><div id="bar-bahan-bakar" class="bar-dalam kuning"></div></div>
+      </div>
+      <div class="hud-item"><span class="label">LAMBUNG</span><span id="lambung" class="nilai">100%</span>
+        <div class="bar-luar"><div id="bar-lambung" class="bar-dalam hijau"></div></div>
+      </div>
+      <div class="hud-item"><span class="label">PLANET</span><span id="planet" class="nilai">0 / 6</span></div>
+      <div id="kombo" class="kombo"></div>
+    </header>
+
+    <div class="badan">
+      <div class="peta-wrap">
+        <canvas id="peta" width="880" height="600"></canvas>
+        <div id="umpan" class="umpan">Terbang ke planet, pelankan kapal, lalu tekan E untuk mendarat.</div>
+      </div>
+      <aside class="samping">
+        <div class="panel sumber">
+          <h2>Sumber Daya</h2>
+          <div id="chip-sumber" class="chips"></div>
+        </div>
+        <div class="panel log">
+          <h2>Log Penemuan</h2>
+          <ul id="daftar-log"></ul>
+        </div>
+        <div class="aksi">
+          <button id="btn-darat" class="tombol" disabled>Mendarat (E)</button>
+          <button id="btn-suara" class="tombol sekunder">Suara: Hidup</button>
+        </div>
+      </aside>
+    </div>
+
+    <footer>WASD / Panah — terbang &nbsp;·&nbsp; E — mendarat &nbsp;·&nbsp; Hindari asteroid, ambil sel kuning untuk bahan bakar</footer>
+  </section>
+
+  <!-- LAYAR SELESAI -->
+  <section id="layar-selesai" class="layar overlay">
+    <h1 id="judul-akhir" class="judul kecil">MISI SELESAI!</h1>
+    <div id="rekor-baru" class="rekor">SKOR TERBAIK BARU!</div>
+    <div class="panel hasil">
+      <div class="skor-besar"><span class="label">SKOR AKHIR</span><span id="skor-akhir" class="nilai besar">0</span></div>
+      <div class="statistik">
+        <div><span class="label">Planet dikunjungi</span><span id="planet-akhir" class="nilai">0 / 6</span></div>
+        <div><span class="label">Kombo terbaik</span><span id="kombo-akhir" class="nilai">x1</span></div>
+        <div><span class="label">Waktu misi</span><span id="waktu-akhir" class="nilai">00:00</span></div>
+        <div><span class="label">Skor terbaik</span><span id="terbaik-akhir" class="nilai">0</span></div>
+      </div>
+      <h2>Sumber daya yang kamu bawa pulang</h2>
+      <ul id="daftar-akhir" class="daftar-akhir"></ul>
+    </div>
+    <div class="aksi tengah">
+      <button id="btn-ulang" class="tombol besar">MAIN LAGI</button>
+      <button id="btn-judul" class="tombol sekunder">Kembali ke Judul</button>
+    </div>
+  </section>
+
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
